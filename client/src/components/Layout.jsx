@@ -221,6 +221,10 @@ export default function Layout() {
         <footer className="site-footer">
           <span>© {new Date().getFullYear()} {profile.name}</span>
           <span>{copy.layout.footerTagline}</span>
+          <p className="footer-note">
+            Built with React, Express and MongoDB · Deployed automatically
+            with Vercel from GitHub.
+          </p>
         </footer>
       </div>
     </div>
