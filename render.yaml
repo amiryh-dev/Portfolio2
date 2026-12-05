@@ -1,0 +1,26 @@
+# Render blueprint: one web service runs the Express API and serves the
+# built React app. Render rebuilds and redeploys on every push to main.
+services:
+  - type: web
+    name: amir-portfolio
+    runtime: node
+    plan: free
+    branch: main
+    autoDeploy: true
+    buildCommand: npm ci && npm --prefix client install --include=dev --no-audit --no-fund && npm run build
+    startCommand: npm start
+    healthCheckPath: /api
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      # Cypress is only for local testing; skip downloading its browser.
+      - key: CYPRESS_INSTALL_BINARY
+        value: "0"
+      # Paste your MongoDB Atlas connection string in the Render dashboard.
+      - key: MONGODB_URI
+        sync: false
+      # Render generates a random secret for signing JWTs.
+      - key: JWT_SECRET
+        generateValue: true

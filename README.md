@@ -58,3 +58,39 @@ The script asks for the password in the terminal (or reads `ADMIN_PASSWORD`).
 Admin routes need the header `Authorization: Bearer <token>` from
 `/auth/signin`; tokens expire after 8 hours. The server checks the role in the
 database on every admin request.
+
+## Testing
+
+Unit tests (Vitest + React Testing Library) cover the sign-up form, the
+confirmation dialog, the Projects/Education manager (admin vs. user) and the
+editor helpers:
+
+```sh
+npm --prefix client test
+```
+
+End-to-end tests (Cypress) cover the public pages, sign up / sign in / roles,
+admin CRUD for projects and education, and the contact form. Start the app
+with `npm run dev`, put an admin login in `client/cypress.env.json`
+(`{ "ADMIN_EMAIL": "...", "ADMIN_PASSWORD": "..." }`, not committed), then:
+
+```sh
+npm --prefix client run e2e        # headless, records videos in client/cypress/videos
+npm --prefix client run e2e:open   # interactive Cypress app
+```
+
+The tests create their own data and delete it when they finish.
+
+## Deployment (Render)
+
+In production the Express server also serves the built React app, so the
+site and the API run as one web service. `render.yaml` describes it:
+
+1. In MongoDB Atlas → Network Access, allow connections from anywhere
+   (`0.0.0.0/0`), since Render's IP addresses change.
+2. In Render: New → Blueprint, pick this repository. Render reads
+   `render.yaml`, asks for `MONGODB_URI` and generates `JWT_SECRET`.
+3. Every push or merge to `main` rebuilds and redeploys the site.
+
+GitHub Actions (`.github/workflows/ci.yml`) runs the unit tests and a
+production build on every push and pull request.

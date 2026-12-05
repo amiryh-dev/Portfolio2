@@ -23,9 +23,10 @@ function storeSession(session) {
 }
 
 export function AuthProvider({ children }) {
+  // The saved session is used straight away, so pages never wait on the
+  // network to open; it is re-checked in the background below.
   const [session, setSession] = useState(readStoredSession);
-  // While a stored token is being checked against the server.
-  const [checking, setChecking] = useState(() => Boolean(readStoredSession()));
+  const checking = false;
 
   const signOut = useCallback(() => {
     setSession(null);
@@ -33,7 +34,8 @@ export function AuthProvider({ children }) {
     apiRequest("/auth/signout").catch(() => {});
   }, []);
 
-  // Re-check a stored token so an expired token or a removed admin role is noticed.
+  // Re-check a stored token so an expired token or a removed admin role is
+  // noticed. The server checks the role on every admin request anyway.
   useEffect(() => {
     const stored = readStoredSession();
     if (!stored) return;
@@ -50,9 +52,6 @@ export function AuthProvider({ children }) {
           setSession(null);
           storeSession(null);
         }
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setChecking(false);
       });
     return () => controller.abort();
   }, []);

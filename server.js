@@ -14,7 +14,8 @@ import portfolioSeed from './server/data/portfolio.seed.js'
 
 mongoose.Promise = global.Promise
 
-app.get("/", (req, res) => {
+// API health check (the site itself is served at "/").
+app.get("/api", (req, res) => {
   res.json({ message: "Welcome to My Portfolio application." });
 });
 

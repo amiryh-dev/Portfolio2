@@ -7,20 +7,34 @@ import { PortfolioProvider } from "./context/PortfolioContext";
 import { AuthProvider } from "./context/AuthContext";
 import "./styles.css";
 // Secondary pages are loaded on demand; the shared shell stays mounted while routing.
-const About = lazy(() => import("./pages/About"));
-const Projects = lazy(() => import("./pages/Projects"));
+const loadPage = {
+  about: () => import("./pages/About"),
+  projects: () => import("./pages/Projects"),
+  education: () => import("./pages/Education"),
+  services: () => import("./pages/Services"),
+  contact: () => import("./pages/Contact"),
+  signin: () => import("./pages/SignIn"),
+  signup: () => import("./pages/SignUp"),
+  dashboard: () => import("./pages/admin/Dashboard"),
+};
+// Start downloading the page being opened right away, in parallel with the
+// portfolio data, instead of waiting for the data first (faster first paint).
+loadPage[window.location.pathname.split("/")[1]]?.();
+
+const About = lazy(loadPage.about);
+const Projects = lazy(loadPage.projects);
 const ProjectDetail = lazy(() =>
-  import("./pages/Projects").then((module) => ({
+  loadPage.projects().then((module) => ({
     default: module.ProjectDetail,
   })),
 );
-const Education = lazy(() => import("./pages/Education"));
-const Services = lazy(() => import("./pages/Services"));
-const Contact = lazy(() => import("./pages/Contact"));
+const Education = lazy(loadPage.education);
+const Services = lazy(loadPage.services);
+const Contact = lazy(loadPage.contact);
 const NotFound = lazy(() => import("./pages/NotFound"));
-const SignIn = lazy(() => import("./pages/SignIn"));
-const SignUp = lazy(() => import("./pages/SignUp"));
-const Dashboard = lazy(() => import("./pages/admin/Dashboard"));
+const SignIn = lazy(loadPage.signin);
+const SignUp = lazy(loadPage.signup);
+const Dashboard = lazy(loadPage.dashboard);
 function Page({ children }) {
   return (
     <Suspense

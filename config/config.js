@@ -17,4 +17,8 @@ const config = {
         (process.env.MONGO_PORT || '27017') +
         '/portfolio-college'
 }
+// Tokens signed with the default secret could be forged, so production needs its own.
+if (config.env === 'production' && !process.env.JWT_SECRET) {
+    throw new Error('JWT_SECRET must be set in production.')
+}
 export default config

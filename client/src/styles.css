@@ -2183,3 +2183,10 @@ details[open] > summary > .admin-chevron {
 .button-primary.danger:hover {
   background: #ffb0aa;
 }
+
+/* Links inside running text are underlined, not only coloured. */
+.inline-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
