@@ -1,8 +1,7 @@
 node_modules/
 .env
 .env.*
-.env.example
-.github
+!.env.example
 
 dist/
 build/
@@ -14,5 +13,9 @@ yarn-error.log*
 
 .DS_Store
 .claude
-# Assignment 4 evidence (videos, reports) for the Word document
-assignment
+# Submission files (Word documents, zips, test videos, reports)
+assignment/
+assignment4-evidence/
+
+# Word documents and their temporary lock files
+*.docx
