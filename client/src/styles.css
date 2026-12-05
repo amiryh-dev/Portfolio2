@@ -2190,3 +2190,11 @@ details[open] > summary > .admin-chevron {
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
 }
+
+/* Footer note: the line added for the CI/CD demo (Assignment 4, Part IV). */
+.footer-note {
+  flex-basis: 100%;
+  margin: 6px 0 0;
+  color: #70dfc8;
+  font-size: 12px;
+}
