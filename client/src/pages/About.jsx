@@ -32,6 +32,7 @@ export default function About() {
             alt={profile.portraitAlt}
             width="360"
             height="430"
+            fetchPriority="high"
           />
         </figure>
         <div className="prose-copy">
@@ -47,7 +48,7 @@ export default function About() {
         <p>{content.paragraphs[2]}</p>
         <p>
           {content.personalIntro}{" "}
-          <a href={profile.youtube} target="_blank" rel="noreferrer">
+          <a className="inline-link" href={profile.youtube} target="_blank" rel="noreferrer">
             {content.personalLinkLabel}
             <ArrowUpRight className="inline ml-1" size={13} />
           </a>

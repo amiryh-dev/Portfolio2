@@ -1,7 +1,8 @@
 node_modules/
 .env
 .env.*
-!.env.example
+.env.example
+.github
 
 dist/
 build/
@@ -12,9 +13,6 @@ yarn-debug.log*
 yarn-error.log*
 
 .DS_Store
-Assignment3-Amir-Younesi.zip
-.gitignore
-.gitignore
-amir-assignment2.docx
-Assignment3-Amir-Younesi.docx
-~$Doc1.docx
+.claude
+# Assignment 4 evidence (videos, reports) for the Word document
+assignment

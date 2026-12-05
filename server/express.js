@@ -4,6 +4,9 @@ import cookieParser from 'cookie-parser'
 import compress from 'compression'
 import cors from 'cors'
 import helmet from 'helmet'
+import { existsSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import userRoutes from './routes/user.routes.js'
 import authRoutes from './routes/auth.routes.js'
 import contactRoutes from './routes/contact.routes.js'
@@ -31,6 +34,22 @@ app.use('/', contactRoutes)
 app.use('/', projectRoutes)
 app.use('/', qualificationRoutes)
 app.use('/', portfolioRoutes)
+
+// Production: the same server also serves the built React app (client/dist),
+// so the site and its API share one URL. Run `npm run build` first.
+const clientDist = join(dirname(fileURLToPath(import.meta.url)), '../client/dist')
+if (existsSync(join(clientDist, 'index.html'))) {
+  // Hashed bundles never change, so browsers may cache them for a year.
+  app.use('/assets', express.static(join(clientDist, 'assets'), { immutable: true, maxAge: '1y' }))
+  app.use(express.static(clientDist, { index: false, maxAge: '7d' }))
+  // Any other page address (e.g. /projects/editools) gets the React app.
+  app.use((req, res, next) => {
+    const isApi = req.path.startsWith('/api') || req.path.startsWith('/auth')
+    if (req.method !== 'GET' || isApi) return next()
+    res.set('Cache-Control', 'no-cache')
+    res.sendFile(join(clientDist, 'index.html'))
+  })
+}
 
 // Error handler (e.g. missing or invalid JWT token)
 app.use((err, req, res, next) => {

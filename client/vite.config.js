@@ -21,4 +21,12 @@ export default defineConfig({
     },
   },
   cacheDir: ".vite-cache",
+  // Unit tests (Vitest + React Testing Library): npm test
+  test: {
+    environment: "jsdom",
+    globals: true,
+    setupFiles: "./src/test/setup.js",
+    include: ["src/**/*.test.{js,jsx}"],
+    css: false,
+  },
 });

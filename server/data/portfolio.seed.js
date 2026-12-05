@@ -10,7 +10,7 @@ export const profile = {
   youtube: "https://www.youtube.com/@SpikeTaka",
   linkedin: "https://www.linkedin.com/in/amyouh/",
   resume: "/documents/Amir-Younesi-Resume.pdf",
-  portrait: "/images/amir.png",
+  portrait: "/images/amir.webp",
   portraitAlt: "Amir Younesi",
 };
 export const navigation = [
