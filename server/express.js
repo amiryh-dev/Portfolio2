@@ -27,6 +27,11 @@ app.use(compress())
 app.use(helmet())
 app.use(cors())
 
+// API health check (the site itself is served at "/").
+app.get('/api', (req, res) => {
+  res.json({ message: 'Welcome to My Portfolio application.' })
+})
+
 // Routes
 app.use('/', userRoutes)
 app.use('/', authRoutes)

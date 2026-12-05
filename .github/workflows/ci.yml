@@ -1,5 +1,5 @@
 # Continuous integration: every push and pull request runs the unit tests and
-# a production build. Render deploys main automatically after a merge.
+# a production build. Vercel deploys main automatically after a merge.
 name: CI
 
 on:

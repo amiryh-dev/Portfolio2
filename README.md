@@ -81,16 +81,26 @@ npm --prefix client run e2e:open   # interactive Cypress app
 
 The tests create their own data and delete it when they finish.
 
-## Deployment (Render)
+## Deployment (Vercel)
 
-In production the Express server also serves the built React app, so the
-site and the API run as one web service. `render.yaml` describes it:
+The site and its API deploy together as one Vercel project:
 
-1. In MongoDB Atlas → Network Access, allow connections from anywhere
-   (`0.0.0.0/0`), since Render's IP addresses change.
-2. In Render: New → Blueprint, pick this repository. Render reads
-   `render.yaml`, asks for `MONGODB_URI` and generates `JWT_SECRET`.
-3. Every push or merge to `main` rebuilds and redeploys the site.
+- `vercel.json` builds the React app (`client/dist`) and serves it as static
+  files; every other page address returns `index.html`.
+- `api/index.js` runs the Express app as a serverless function for `/api/*`
+  and `/auth/*`. The MongoDB connection is reused between requests
+  (`server/db.js`).
+
+Setup:
+
+1. MongoDB Atlas → Network Access → allow `0.0.0.0/0` (Vercel's IP addresses
+   change).
+2. Vercel project → Settings → General → **Root Directory**: the repository
+   root (leave it empty), not `client`.
+3. Vercel project → Settings → Environment Variables: `MONGODB_URI` and
+   `JWT_SECRET` (a long random string).
+4. Every push or merge to `main` deploys automatically; pull requests get a
+   preview deployment.
 
 GitHub Actions (`.github/workflows/ci.yml`) runs the unit tests and a
 production build on every push and pull request.
